@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:attr="data-tema=${tema}">
+<head th:replace="~{fragments/base :: cabecera('Gestion de paquetes')}"></head>
+<body>
+
+<header th:replace="~{fragments/base :: barra}"></header>
+
+<main class="contenedor">
+    <section class="card card-formulario">
+        <h2>Crear paquete</h2>
+
+        <div th:replace="~{fragments/base :: mensajes}"></div>
+
+        <form th:action="@{/paquetes}" method="post">
+            <div class="campo">
+                <label for="nombre">Nombre del paquete</label>
+                <input type="text" id="nombre" name="nombre" maxlength="100" placeholder="Ej. Paquete Premium" required>
+            </div>
+
+            <div class="fila-doble">
+                <div class="campo">
+                    <label for="precio">Precio ($)</label>
+                    <input type="number" step="0.01" min="0.01" id="precio" name="precio" placeholder="Ej. 250" required>
+                </div>
+                <div class="campo">
+                    <label for="duracionMinutos">Duracion (minutos)</label>
+                    <input type="number" min="1" id="duracionMinutos" name="duracionMinutos" placeholder="Ej. 45" required>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="descripcion">Descripcion del paquete</label>
+                <textarea id="descripcion" name="descripcion" maxlength="300" placeholder="Ej. Incluye lavado profundo exterior e interior..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-guardar">Publicar paquete</button>
+        </form>
+    </section>
+
+    <section class="lista-paquetes">
+        <h2 th:text="'Paquetes activos (' + ${#lists.size(paquetes)} + ')'">Paquetes activos</h2>
+
+        <div class="lista-vacia" th:if="${#lists.isEmpty(paquetes)}">No hay paquetes activos todavia.</div>
+
+        <article class="card tarjeta-paquete" th:each="p : ${paquetes}">
+            <div class="paquete-header">
+                <div>
+                    <h3 th:text="${p.nombre} + ' $' + ${#numbers.formatDecimal(p.precio, 1, 2)}">Paquete</h3>
+                    <span class="duracion" th:text="${p.duracionMinutos} + ' min'">0 min</span>
+                </div>
+                <div class="acciones">
+                    <a th:href="@{/paquetes/{id}/editar(id=${p.id})}" class="icono-accion" title="Editar"><i class="bi bi-pencil-square"></i></a>
+                </div>
+            </div>
+            <p class="descripcion" th:text="${p.descripcion}">Descripcion</p>
+
+            <form th:action="@{/paquetes/{id}/eliminar(id=${p.id})}" method="post">
+                <details>
+                    <summary class="resumen-eliminar"><i class="bi bi-trash"></i> Eliminar</summary>
+                    <p class="nota">Se eliminara este paquete de la lista de paquetes activos. Las ventas ya hechas se conservan.</p>
+                    <button type="submit" class="btn-peligro">Si, eliminar</button>
+                </details>
+            </form>
+        </article>
+    </section>
+</main>
+
+</body>
+</html>

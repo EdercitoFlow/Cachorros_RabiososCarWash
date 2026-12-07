@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:attr="data-tema=${tema}">
+<head th:replace="~{fragments/base :: cabecera('Editar paquete')}"></head>
+<body>
+
+<header th:replace="~{fragments/base :: barra}"></header>
+
+<main class="contenedor-centrado">
+    <section class="card card-formulario">
+        <h2>Editar paquete</h2>
+
+        <div th:replace="~{fragments/base :: mensajes}"></div>
+
+        <form th:action="@{/paquetes/{id}/editar(id=${paquete.id})}" method="post">
+            <div class="campo">
+                <label for="nombre">Nombre del paquete</label>
+                <input type="text" id="nombre" name="nombre" maxlength="100" th:value="${paquete.nombre}" required>
+            </div>
+
+            <div class="fila-doble">
+                <div class="campo">
+                    <label for="precio">Precio ($)</label>
+                    <input type="number" step="0.01" min="0.01" id="precio" name="precio" th:value="${paquete.precio}" required>
+                </div>
+                <div class="campo">
+                    <label for="duracionMinutos">Duracion (minutos)</label>
+                    <input type="number" min="1" id="duracionMinutos" name="duracionMinutos" th:value="${paquete.duracionMinutos}" required>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="descripcion">Descripcion del paquete</label>
+                <textarea id="descripcion" name="descripcion" maxlength="300" th:text="${paquete.descripcion}" required></textarea>
+            </div>
+
+            <div class="grupo-botones">
+                <a th:href="@{/paquetes}" class="btn-secundario">Cancelar</a>
+                <button type="submit" class="btn-primario">Guardar cambios</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>

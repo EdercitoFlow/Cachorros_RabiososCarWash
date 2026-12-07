@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:attr="data-tema=${tema}">
+<head th:replace="~{fragments/base :: cabecera('Panel de ventas')}"></head>
+<body>
+
+<header th:replace="~{fragments/base :: barra}"></header>
+
+<main class="contenedor">
+    <section class="welcome-header">
+        <h1>Panel de ventas</h1>
+        <p th:text="'Total vendido: ' + ${totalVendidos} + ' servicios, $' + ${#numbers.formatDecimal(totalIngresos, 1, 2)}">Total</p>
+    </section>
+
+    <div th:replace="~{fragments/base :: mensajes}"></div>
+
+    <section class="lista-paquetes">
+        <h2>Ventas por paquete</h2>
+
+        <div class="lista-vacia" th:if="${#lists.isEmpty(resumen)}">No hay paquetes registrados.</div>
+
+        <div class="card tarjeta-item" th:each="r, it : ${resumen}">
+            <div class="tarjeta-dato">
+                <span class="tarjeta-binario" th:text="${r.paquete}">Paquete</span>
+                <span class="tarjeta-subtexto" th:text="'Vendidos: ' + ${r.vendidos} + ' | Ingresos: $' + ${#numbers.formatDecimal(r.ingresos, 1, 2)}">Vendidos</span>
+            </div>
+            <span class="badge-orden" th:if="${it.first and r.vendidos > 0}">Mas vendido</span>
+        </div>
+    </section>
+
+    <section class="lista-paquetes">
+        <h2>Usuarios</h2>
+
+        <div class="lista-vacia" th:if="${#lists.isEmpty(empleados)}">No hay usuarios registrados.</div>
+
+        <div class="card tarjeta-item" th:each="u : ${empleados}">
+            <div class="tarjeta-dato">
+                <span class="tarjeta-binario" th:text="${u.usuario}">usuario</span>
+                <span class="tarjeta-subtexto" th:text="${u.activo} ? 'Activo' : 'Dado de baja'">Activo</span>
+            </div>
+            <form th:if="${u.activo}" th:action="@{/admin/usuarios/{id}/baja(id=${u.id})}" method="post">
+                <button type="submit" class="btn-peligro">Dar de baja</button>
+            </form>
+            <form th:unless="${u.activo}" th:action="@{/admin/usuarios/{id}/alta(id=${u.id})}" method="post">
+                <button type="submit" class="btn-secundario">Reactivar</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

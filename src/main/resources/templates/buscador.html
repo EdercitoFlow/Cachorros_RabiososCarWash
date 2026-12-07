@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:attr="data-tema=${tema}">
+<head th:replace="~{fragments/base :: cabecera('Buscador de compras')}"></head>
+<body>
+
+<header th:replace="~{fragments/base :: barra}"></header>
+
+<main class="main-container">
+    <form th:action="@{/buscador}" method="get" class="card search-card">
+        <div class="input-group">
+            <label for="tarjeta">Ingresa codigo de tarjeta binaria (Ej. 00000001 o 00000010)</label>
+            <input type="text" id="tarjeta" name="tarjeta" maxlength="8" th:value="${codigo}" placeholder="Ingresa los 8 digitos binarios" required>
+        </div>
+        <button type="submit" class="btn-principal">Buscar</button>
+    </form>
+
+    <p class="mensaje error" th:if="${error}" th:text="${error}"></p>
+
+    <section class="card results-card" th:if="${resultado != null and resultado.existe}">
+        <div class="results-header">
+            <div class="client-details">
+                <p><strong>Nombre de cliente:</strong> <span th:text="${resultado.nombreCliente != null} ? ${resultado.nombreCliente} : 'Sin servicios registrados aun'"></span></p>
+                <p><strong>Numero de tarjeta:</strong> <span th:text="${resultado.numeroBinario}"></span></p>
+                <p><strong>Servicios del ciclo:</strong> <span th:text="${resultado.visitas} + ' / 5'"></span></p>
+                <p><strong>Servicios totales:</strong> <span th:text="${resultado.totalServicios}"></span></p>
+            </div>
+            <div class="counter-box">
+                <span th:text="${resultado.visitas} + '/5'">0/5</span>
+            </div>
+        </div>
+
+        <p class="mensaje exito" th:if="${resultado.proximaGratis}">La proxima compra de este cliente es GRATIS!</p>
+
+        <div class="services-list">
+            <p class="nota centrado" th:if="${#lists.isEmpty(resultado.servicios)}">Esta tarjeta esta activa pero aun no tiene lavados registrados.</p>
+            <div class="service-bar" th:each="s : ${resultado.servicios}">
+                <span>
+                    <strong th:text="${s.paquete}">Paquete</strong>
+                    | Placas: <span th:text="${s.matriculas}"></span>
+                    | Atendio: <span th:text="${s.nombreEmpleado}"></span>
+                    (<span th:text="${s.fecha}"></span>)
+                </span>
+                <span th:text="'Costo: $' + ${#numbers.formatDecimal(s.precio, 1, 2)}">Costo</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="card results-card" th:if="${resultado != null and !resultado.existe}">
+        <p class="mensaje error">No se encontro ninguna tarjeta con el codigo <strong th:text="${codigo}"></strong>.</p>
+    </section>
+</main>
+
+</body>
+</html>

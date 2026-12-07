@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:attr="data-tema=${tema}">
+<head th:replace="~{fragments/base :: cabecera('Registrar venta')}"></head>
+<body>
+
+<header th:replace="~{fragments/base :: barra}"></header>
+
+<main class="home-container">
+    <section class="welcome-header">
+        <h1>Registrar venta</h1>
+        <p>Ingresa los datos del cliente y selecciona el paquete de lavado</p>
+    </section>
+
+    <div th:replace="~{fragments/base :: mensajes}"></div>
+
+    <section class="card aviso-card" th:if="${tarjetaVenta}">
+        <div>
+            <p>Se guardo el lavado en la tarjeta <strong th:text="${tarjetaVenta}"></strong></p>
+            <p class="texto-gratis" th:if="${ventaGratis}">Esta fue la quinta compra y salio GRATIS</p>
+        </div>
+        <a class="btn-principal" th:href="@{/buscador(tarjeta=${tarjetaVenta})}">Ver en buscador de tarjetas</a>
+    </section>
+
+    <form th:action="@{/ventas}" method="post" class="form-venta">
+        <section class="card client-info-card">
+            <h3>Informacion del cliente y vehiculo</h3>
+
+            <div class="campo">
+                <label for="nombreCliente">Nombre del cliente</label>
+                <input type="text" id="nombreCliente" name="nombreCliente" maxlength="100" placeholder="Ej. Carlos Perez" th:value="${nombre}" required>
+            </div>
+
+            <div class="campo">
+                <label for="matriculas">Matriculas / Placas</label>
+                <input type="text" id="matriculas" name="matriculas" maxlength="50" placeholder="Ej. PXA-123-A" th:value="${placas}" required>
+            </div>
+
+            <div class="campo">
+                <label for="tarjeta">Numero de tarjeta (8 bits)</label>
+                <input type="text" id="tarjeta" name="tarjeta" maxlength="8" minlength="8" pattern="[01]{8}" title="Debe tener exactamente 8 digitos, solo 0 y 1" placeholder="Ej. 00000001" th:value="${codigo}" required>
+            </div>
+
+            <button type="submit" formmethod="get" th:formaction="@{/ventas/nueva}" formnovalidate class="btn-secundario">Consultar tarjeta</button>
+
+            <p class="mensaje exito" th:if="${resultado != null and resultado.proximaGratis}">Esta tarjeta ya acumulo 4/5 servicios: esta compra es GRATIS</p>
+            <p class="nota" th:if="${resultado != null and resultado.existe and !resultado.proximaGratis}" th:text="'Servicios acumulados: ' + ${resultado.visitas} + ' / 5'"></p>
+            <p class="nota" th:if="${resultado != null and !resultado.existe}">Tarjeta nueva: se registrara con esta venta</p>
+        </section>
+
+        <section class="packages-grid">
+            <label class="package-card" th:each="p : ${paquetes}">
+                <input type="radio" name="paqueteId" th:value="${p.id}" th:checked="${paqueteSel == p.id}" required>
+                <span class="card package-body">
+                    <span class="package-top">
+                        <span class="package-nombre" th:text="${p.nombre}">Paquete</span>
+                        <span class="package-price" th:classappend="${gratis} ? 'precio-gratis'" th:text="${gratis} ? '$0.00 GRATIS' : '$' + ${#numbers.formatDecimal(p.precio, 1, 2)}">$0.00</span>
+                    </span>
+                    <span class="package-duration"><strong>Duracion:</strong> <span th:text="${p.duracionMinutos} + ' min'">0 min</span></span>
+                    <span class="services-title">Descripcion:</span>
+                    <span class="package-descripcion" th:text="${p.descripcion}">Descripcion</span>
+                </span>
+            </label>
+        </section>
+
+        <p class="nota centrado" th:if="${#lists.isEmpty(paquetes)}">No hay paquetes activos. Crea uno en Gestionar paquetes.</p>
+
+        <div class="acciones-venta">
+            <button type="submit" class="btn-principal">Registrar venta</button>
+        </div>
+    </form>
+
+    <section class="card deshacer-card" th:if="${ultima != null}">
+        <p>Ultima venta: <strong th:text="${ultima.paquete}"></strong> a <span th:text="${ultima.nombreCliente}"></span>, tarjeta <span th:text="${ultima.numeroTarjeta}"></span></p>
+        <form th:action="@{/ventas/deshacer}" method="post">
+            <details>
+                <summary class="btn-secundario">Deshacer ultima venta</summary>
+                <p class="nota">Se borrara esta venta del historial.</p>
+                <button type="submit" class="btn-peligro">Si, deshacer</button>
+            </details>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>

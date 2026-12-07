@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:attr="data-tema=${tema}">
+<head th:replace="~{fragments/base :: cabecera('Tarjetas')}"></head>
+<body>
+
+<header th:replace="~{fragments/base :: barra}"></header>
+
+<main class="contenedor">
+    <section class="card card-formulario">
+        <h2>Registrar nueva tarjeta</h2>
+
+        <div th:replace="~{fragments/base :: mensajes}"></div>
+
+        <form th:action="@{/tarjetas}" method="post">
+            <div class="campo">
+                <label for="numeroBinario">Numero binario (8 digitos):</label>
+                <input type="text" id="numeroBinario" name="numeroBinario" maxlength="8" minlength="8" pattern="[01]{8}" placeholder="Ej. 00000101" title="Debe ingresar exactamente 8 digitos compuestos solo por 0 y 1" required>
+            </div>
+
+            <button type="submit" class="btn-guardar">Guardar tarjeta</button>
+        </form>
+    </section>
+
+    <section class="lista-paquetes">
+        <h2 th:text="'Tarjetas registradas (' + ${#lists.size(tarjetas)} + ')'">Tarjetas registradas</h2>
+
+        <div class="lista-vacia" th:if="${#lists.isEmpty(tarjetas)}">No hay tarjetas registradas todavia.</div>
+
+        <div class="card tarjeta-item" th:each="t : ${tarjetas}">
+            <div class="tarjeta-dato">
+                <span class="tarjeta-binario" th:text="${t.numeroBinario}">00000000</span>
+                <span class="tarjeta-subtexto" th:text="'Valor decimal: ' + ${t.valorDecimal}">Valor decimal: 0</span>
+            </div>
+            <a class="badge-orden" th:href="@{/buscador(tarjeta=${t.numeroBinario})}">Ver historial</a>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:attr="data-tema=${tema}">
+<head th:replace="~{fragments/base :: cabecera('Inicio')}"></head>
+<body>
+
+<header th:replace="~{fragments/base :: barra}"></header>
+
+<main class="main-content">
+    <div class="card card-inicio">
+        <h1>Bienvenido a tu Car Wash!</h1>
+        <h2>Que deseas hacer hoy?</h2>
+
+        <div th:replace="~{fragments/base :: mensajes}"></div>
+
+        <div class="card-buttons">
+            <a th:href="@{/buscador}" class="btn-action">Buscar tarjeta</a>
+            <a th:href="@{/ventas/nueva}" class="btn-action">Registrar venta</a>
+            <a th:href="@{/paquetes}" class="btn-action" th:if="${rolLogueado == 'ADMIN'}">Gestionar paquetes</a>
+            <a th:href="@{/tarjetas}" class="btn-action">Tarjetas</a>
+            <a th:href="@{/admin/ventas}" class="btn-action" th:if="${rolLogueado == 'ADMIN'}">Panel de ventas y usuarios</a>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:attr="data-tema=${tema}">
+<head th:replace="~{fragments/base :: cabecera('Crear cuenta')}"></head>
+<body>
+
+<a th:replace="~{fragments/base :: botonTema}"></a>
+
+<main class="login-wrapper">
+    <section class="login-panel">
+        <div class="login-box">
+            <div class="logo-container">
+                <img th:src="@{/img/LogoCarwash.png}" alt="Logo Car Wash" class="logo-img">
+            </div>
+
+            <h1>Crear cuenta</h1>
+
+            <div th:replace="~{fragments/base :: mensajes}"></div>
+
+            <form th:action="@{/registro}" method="post" class="login-form">
+                <div class="form-group">
+                    <label for="usuario">Nombre de usuario</label>
+                    <input type="text" id="usuario" name="usuario" maxlength="50" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contrasena (minimo 4 caracteres)</label>
+                    <input type="password" id="password" name="password" minlength="4" maxlength="100" required autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="btn-login">Crear cuenta</button>
+            </form>
+
+            <div class="login-links">
+                <p class="register-text">Ya tienes cuenta? <a th:href="@{/}" class="register-link">Inicia sesion aqui</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="welcome-panel">
+        <div class="welcome-content">
+            <img th:src="${tema == 'oscuro'} ? @{/img/LogoCarwash.png} : @{/img/LogoCarW.png}" alt="Logo Car Wash" class="welcome-logo">
+            <h2>Bienvenido a tu Car Wash!</h2>
+            <p>La forma mas rapida de mantener tu auto impecable</p>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

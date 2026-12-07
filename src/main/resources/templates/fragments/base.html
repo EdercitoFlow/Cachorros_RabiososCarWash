@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabecera(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo} + ' - Carwash Cachorros Rabiosos'">Carwash Cachorros Rabiosos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<header class="navbar" th:fragment="barra">
+    <div class="user-info">
+        <i class="bi bi-person-circle avatar-icon"></i>
+        <span th:text="${usuarioLogueado}">usuario</span>
+    </div>
+    <nav class="nav-acciones">
+        <a th:href="@{/inicio}" class="btn-nav">Inicio</a>
+        <a th:href="@{/tema}" class="btn-nav" th:text="${tema == 'oscuro'} ? 'Modo claro' : 'Modo oscuro'">Modo oscuro</a>
+        <a th:href="@{/logout}" class="btn-logout">Cerrar sesion <i class="bi bi-box-arrow-right"></i></a>
+    </nav>
+</header>
+
+<div th:fragment="mensajes">
+    <p class="mensaje error" th:if="${error}" th:text="${error}"></p>
+    <p class="mensaje exito" th:if="${exito}" th:text="${exito}"></p>
+</div>
+
+<a th:fragment="botonTema" th:href="@{/tema}" class="btn-tema-flotante" th:text="${tema == 'oscuro'} ? 'Modo claro' : 'Modo oscuro'">Modo oscuro</a>
+
+</body>
+</html>
