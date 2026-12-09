@@ -29,4 +29,12 @@ public class Usuario {
 
     @Column(name = "activo", nullable = false, columnDefinition = "boolean default true")
     private Boolean activo = true;
+
+    /** Color de los botones elegido por el usuario (#rrggbb). null = predeterminado. */
+    @Column(name = "color_botones", length = 7)
+    private String colorBotones;
+
+    /** Nivel de tamano de letra (-1 a 3). null = normal. */
+    @Column(name = "tamano_fuente")
+    private Integer tamanoFuente;
 }

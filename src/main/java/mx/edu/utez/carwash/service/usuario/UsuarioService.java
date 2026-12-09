@@ -1,5 +1,6 @@
 package mx.edu.utez.carwash.service.usuario;
 
+import mx.edu.utez.carwash.dto.usuario.PreferenciasDTO;
 import mx.edu.utez.carwash.dto.usuario.RequestLoginDTO;
 import mx.edu.utez.carwash.dto.usuario.RequestRegistroDTO;
 import mx.edu.utez.carwash.dto.usuario.ResponseUsuarioDTO;
@@ -82,5 +83,21 @@ public class UsuarioService {
                 .orElseThrow(() -> new CustomNotFoundException("Usuario no encontrado"));
         usuario.setActivo(true);
         usuarioRepository.save(usuario);
+    }
+
+    @Transactional(readOnly = true)
+    public PreferenciasDTO obtenerPreferencias(String nombreUsuario) {
+        return usuarioRepository.findByUsuario(nombreUsuario)
+                .map(u -> new PreferenciasDTO(u.getColorBotones(), u.getTamanoFuente()))
+                .orElse(new PreferenciasDTO(null, null));
+    }
+
+    @Transactional
+    public void guardarPreferencias(String nombreUsuario, String colorBotones, Integer tamanoFuente) {
+        usuarioRepository.findByUsuario(nombreUsuario).ifPresent(u -> {
+            u.setColorBotones(colorBotones);
+            u.setTamanoFuente(tamanoFuente);
+            usuarioRepository.save(u);
+        });
     }
 }

@@ -9,6 +9,7 @@
     --barra: #717582;
     --acento: #F97316;
     --acento-hover: #ea580c;
+    --texto-acento: #ffffff;
     --panel-login: #121826;
     --campo-login: #ffffff;
     --barra-servicio: #dfe4ec;
@@ -78,7 +79,7 @@ a {
 }
 
 .avatar-icon {
-    font-size: 36px;
+    font-size: 2.25rem;
     display: flex;
     align-items: center;
 }
@@ -107,6 +108,7 @@ a {
 
 .btn-logout {
     background-color: var(--acento);
+    color: var(--texto-acento);
 }
 
 .btn-nav:hover,
@@ -114,13 +116,19 @@ a {
     opacity: 0.9;
 }
 
-.btn-tema-flotante {
+.controles-flotantes {
     position: fixed;
     top: 16px;
     right: 16px;
     z-index: 10;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.btn-tema-flotante {
     background-color: var(--acento);
-    color: #ffffff;
+    color: var(--texto-acento);
     padding: 8px 16px;
     border-radius: 5px;
     font-weight: bold;
@@ -132,7 +140,7 @@ a {
     border-radius: 6px;
     border-left: 6px solid;
     margin: 12px 0;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: bold;
 }
 
@@ -149,7 +157,7 @@ a {
 }
 
 .nota {
-    font-size: 14px;
+    font-size: 0.875rem;
     color: var(--texto-suave);
     margin-top: 10px;
 }
@@ -185,11 +193,17 @@ a {
     text-align: center;
 }
 
+.btn-principal,
+.btn-guardar,
+.btn-primario {
+    color: var(--texto-acento);
+}
+
 .btn-principal {
     background-color: var(--acento);
     padding: 12px 30px;
     border-radius: 8px;
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 .btn-principal:hover,
@@ -320,12 +334,12 @@ summary::-webkit-details-marker {
 
 .btn-action {
     background-color: var(--acento);
-    color: #ffffff;
+    color: var(--texto-acento);
     padding: 15px 30px;
     border-radius: 30px;
     font-size: 1.1rem;
     font-weight: 600;
-    box-shadow: 0 4px 6px rgba(249, 115, 22, 0.3);
+    box-shadow: 0 4px 6px color-mix(in srgb, var(--acento) 30%, transparent);
 }
 
 .btn-action:hover {
@@ -352,12 +366,12 @@ summary::-webkit-details-marker {
 }
 
 .welcome-header h1 {
-    font-size: 34px;
+    font-size: 2.125rem;
     margin-bottom: 8px;
 }
 
 .welcome-header p {
-    font-size: 17px;
+    font-size: 1.0625rem;
     font-weight: bold;
     color: var(--texto-suave);
 }
@@ -386,7 +400,7 @@ summary::-webkit-details-marker {
 }
 
 .client-info-card h3 {
-    font-size: 18px;
+    font-size: 1.125rem;
     margin-bottom: 16px;
 }
 
@@ -440,12 +454,12 @@ summary::-webkit-details-marker {
 }
 
 .package-nombre {
-    font-size: 21px;
+    font-size: 1.3125rem;
     font-weight: bold;
 }
 
 .package-price {
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: bold;
     color: var(--texto-suave);
 }
@@ -456,7 +470,7 @@ summary::-webkit-details-marker {
 
 .package-duration,
 .services-title {
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .services-title {
@@ -464,7 +478,7 @@ summary::-webkit-details-marker {
 }
 
 .package-descripcion {
-    font-size: 14px;
+    font-size: 0.875rem;
     color: var(--texto-suave);
     line-height: 1.5;
 }
@@ -477,7 +491,7 @@ summary::-webkit-details-marker {
 .deshacer-card {
     width: 100%;
     max-width: 620px;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .deshacer-card form {
@@ -508,7 +522,7 @@ summary::-webkit-details-marker {
 }
 
 .input-group label {
-    font-size: 14px;
+    font-size: 0.875rem;
     margin-bottom: 5px;
 }
 
@@ -518,10 +532,10 @@ summary::-webkit-details-marker {
     background: transparent;
     color: var(--texto);
     text-align: center;
-    font-size: 16px;
+    font-size: 1rem;
     padding: 5px;
     outline: none;
-    width: 250px;
+    width: 15.625rem;
 }
 
 .results-header {
@@ -535,19 +549,19 @@ summary::-webkit-details-marker {
 
 .client-details p {
     margin: 10px 0;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .client-details strong {
     display: inline-block;
-    width: 160px;
+    width: 10rem;
 }
 
 .counter-box {
     border: 1px solid var(--texto-suave);
     border-radius: 15px;
     padding: 20px 30px;
-    font-size: 45px;
+    font-size: 2.8125rem;
 }
 
 .services-list {
@@ -565,7 +579,7 @@ summary::-webkit-details-marker {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .contenedor {
@@ -644,7 +658,7 @@ summary::-webkit-details-marker {
 }
 
 .descripcion {
-    font-size: 14px;
+    font-size: 0.875rem;
     color: var(--texto-suave);
     margin-bottom: 10px;
 }
@@ -740,7 +754,7 @@ summary::-webkit-details-marker {
 }
 
 .login-box h1 {
-    font-size: 32px;
+    font-size: 2rem;
     margin-bottom: 18px;
 }
 
@@ -758,19 +772,19 @@ summary::-webkit-details-marker {
 }
 
 .form-group label {
-    font-size: 15px;
+    font-size: 0.9375rem;
     color: #E2E8F0;
 }
 
 .form-group input {
     width: 100%;
-    height: 56px;
+    min-height: 3.5rem;
     background-color: var(--campo-login);
     color: var(--texto);
     border: 2px solid transparent;
     border-radius: 12px;
     padding: 0 16px;
-    font-size: 16px;
+    font-size: 1rem;
     outline: none;
 }
 
@@ -786,11 +800,11 @@ html[data-tema="oscuro"] .form-group input {
     margin-top: 14px;
     align-self: center;
     background-color: var(--acento);
-    color: #ffffff;
+    color: var(--texto-acento);
     border: none;
     padding: 16px 64px;
     border-radius: 12px;
-    font-size: 17px;
+    font-size: 1.0625rem;
     font-weight: bold;
     cursor: pointer;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -803,7 +817,7 @@ html[data-tema="oscuro"] .form-group input {
 .login-links {
     margin-top: 30px;
     text-align: center;
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 .register-text {
@@ -841,15 +855,167 @@ html[data-tema="oscuro"] .form-group input {
 }
 
 .welcome-content h2 {
-    font-size: 42px;
+    font-size: 2.625rem;
     color: var(--titulo-fuera);
     margin-bottom: 14px;
 }
 
 .welcome-content p {
-    font-size: 22px;
+    font-size: 1.375rem;
     color: var(--texto-suave);
     line-height: 1.5;
+}
+
+/* ===== Accesibilidad: tamano de letra (se guarda en la sesion) ===== */
+html[data-fuente="-1"] { font-size: 87.5%; }
+html[data-fuente="1"]  { font-size: 112.5%; }
+html[data-fuente="2"]  { font-size: 125%; }
+html[data-fuente="3"]  { font-size: 150%; }
+
+/* ===== Accesibilidad: color de botones elegido por el usuario =====
+   El bloque <style> del head (base.html) define --acento, --acento-hover y --texto-acento
+   solo cuando la persona eligio un color (html[data-paleta="personal"]). */
+html[data-paleta="personal"] .badge-orden {
+    background-color: var(--acento);
+    color: var(--texto-acento);
+}
+
+html[data-paleta="personal"] .btn-login {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* ===== Menu de accesibilidad ===== */
+.menu-accesibilidad {
+    position: relative;
+}
+
+.menu-accesibilidad > summary {
+    cursor: pointer;
+    user-select: none;
+}
+
+.menu-accesibilidad > summary:focus-visible {
+    outline: 3px solid var(--texto);
+    outline-offset: 2px;
+}
+
+.panel-accesibilidad {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 20;
+    width: 17rem;
+    max-width: calc(100vw - 2rem);
+    background-color: var(--superficie);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 8px 24px var(--sombra);
+    text-align: left;
+}
+
+.panel-accesibilidad fieldset {
+    border: none;
+    margin-bottom: 1rem;
+}
+
+.panel-accesibilidad legend {
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.opcion-paleta,
+.opcion-fuente {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    background-color: var(--campo);
+    color: var(--texto);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.opcion-paleta {
+    margin-bottom: 0.4rem;
+}
+
+.opcion-paleta:hover:not(:disabled),
+.opcion-fuente:hover:not(:disabled) {
+    border-color: var(--texto-suave);
+}
+
+.opcion-paleta:focus-visible,
+.opcion-fuente:focus-visible {
+    outline: 3px solid var(--texto);
+    outline-offset: 2px;
+}
+
+
+.fila-color {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.fila-color input[type="color"] {
+    flex: none;
+    width: 3.5rem;
+    height: 2.5rem;
+    padding: 2px;
+    border: 2px solid var(--texto);
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.fila-color .opcion-fuente {
+    flex: 1;
+}
+
+.opcion-paleta {
+    justify-content: center;
+}
+
+.opcion-paleta:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.panel-accesibilidad form + form {
+    margin-top: 0.25rem;
+}
+
+.fila-fuente {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.opcion-fuente {
+    justify-content: center;
+    padding: 0.5rem 0;
+}
+
+.opcion-fuente:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.a-chica  { font-size: 0.8em; }
+.a-grande { font-size: 1.2em; }
+
+.nota-accesibilidad {
+    font-size: 0.78rem;
+    color: var(--texto-suave);
+    margin: 0;
 }
 
 @media (max-width: 900px) {
